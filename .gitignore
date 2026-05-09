@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+session_record.avi
+captures/
+hand_landmarker.task
