@@ -86,9 +86,18 @@ class HandDetector:
             else:
                 fingers.append(0)
 
-        # 4 Fingers (Y-coordinate check)
+        # 4 Fingers (Distance-based check for orientation independence)
+        # Check if the fingertip is further from the wrist (0) than the PIP joint (tip-2)
+        wrist = self.lm_list[0]
         for id in range(1, 5):
-            if self.lm_list[self.tip_ids[id]][2] < self.lm_list[self.tip_ids[id] - 2][2]:
+            tip = self.lm_list[self.tip_ids[id]]
+            pip = self.lm_list[self.tip_ids[id] - 2]
+            
+            import math
+            dist_tip = math.sqrt((tip[1]-wrist[1])**2 + (tip[2]-wrist[2])**2)
+            dist_pip = math.sqrt((pip[1]-wrist[1])**2 + (pip[2]-wrist[2])**2)
+            
+            if dist_tip > dist_pip:
                 fingers.append(1)
             else:
                 fingers.append(0)

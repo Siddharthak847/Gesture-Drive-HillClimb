@@ -1,0 +1,16 @@
+{
+    "gestures": {
+        "accelerate": "right",
+        "brake": "left",
+        "nitro": "n",
+        "reset": "r"
+    },
+    "thresholds": {
+        "stability": 3,
+        "tilt_angle": 15,
+        "detection_con": 0.8
+    },
+    "calibration": {
+        "neutral_tilt": 0
+    }
+}
